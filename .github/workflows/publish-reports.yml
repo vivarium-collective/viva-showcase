@@ -29,8 +29,15 @@ name: Publish investigation reports
 on:
   push:
     branches: [main]
+    # Repo-specific override: this workspace uses the workbench-native nested
+    # layout at the repo ROOT (investigations/<sim>/studies/<slug>/, no `layout:`
+    # map — see workspace.yaml), NOT the template's `workspace/` subdir. The
+    # template's generated `workspace/**` filter therefore never matched this
+    # repo's content, so content-only pushes never auto-regenerated the reports.
+    # Watch the real content paths instead.
     paths:
-      - 'workspace/**'
+      - 'investigations/**'
+      - 'workspace.yaml'
       - 'scripts/publish_investigation_reports.py'
       - '.github/workflows/publish-reports.yml'
   workflow_dispatch:

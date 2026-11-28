@@ -32,8 +32,15 @@ name: Publish read-only workbench
 on:
   push:
     branches: [main]
+    # Repo-specific override: this workspace uses the workbench-native nested
+    # layout at the repo ROOT (investigations/<sim>/studies/<slug>/, no `layout:`
+    # map — see workspace.yaml), NOT the template's `workspace/` subdir. The
+    # template's generated `workspace/**` filter therefore never matched this
+    # repo's content, so content-only pushes never auto-republished. Watch the
+    # real content paths instead.
     paths:
-      - 'workspace/**'
+      - 'investigations/**'
+      - 'workspace.yaml'
       - 'scripts/publish_dashboard.sh'
       - '.github/workflows/publish-dashboard.yml'
   workflow_dispatch:

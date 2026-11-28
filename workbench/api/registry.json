@@ -1,1 +1,1 @@
-{"error": "could not import pbg_viva_showcase.core: No module named 'pbg_viva_showcase'", "processes": [], "types": [], "default_emitter": null, "imports": []}
+{"error": "could not import pbg_viva_showcase.core: No module named 'pbg_viva_showcase' \u2014 the workspace venv may be stale (the pinned sim/composite package is not installed); re-sync it with `uv pip install -e .` in the workspace root, or run `vivarium-workbench doctor --workspace .` to diagnose", "processes": [], "types": [], "default_emitter": null, "imports": []}

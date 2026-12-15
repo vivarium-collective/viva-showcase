@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-mem3dg — membrane mechanics
+# # viva-mem3dg — membrane mechanics
 #
 # _Investigation `mem3dg` — coder reproduction notebook._
 #

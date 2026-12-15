@@ -26,14 +26,38 @@
     });
   }
 
+  // One status vocabulary for a run. Producers spell the same state differently (compose-api: completed; the loom bar:
+  // complete; a cloud phase: dispatching; a cancelled run: canceled, stopped), and a chip that knew only four words
+  // drew every other spelling in grey. normalizeStatus maps a spelling to its canonical status; STATUS_META gives that
+  // status its label and colours, so the same state reads the same everywhere a chip is drawn.
+  var STATUS_META = {
+    completed: { label: "completed", bg: "#dcfce7", fg: "#166534" },
+    running:   { label: "running",   bg: "#dbeafe", fg: "#1e40af" },
+    queued:    { label: "queued",    bg: "#e0e7ff", fg: "#3730a3" },
+    failed:    { label: "failed",    bg: "#fee2e2", fg: "#991b1b" },
+    cancelled: { label: "cancelled", bg: "#fef3c7", fg: "#92400e" },
+    orphaned:  { label: "orphaned",  bg: "#e5e7eb", fg: "#374151" },
+  };
+  var STATUS_ALIASES = {
+    complete: "completed", done: "completed", succeeded: "completed", success: "completed", finished: "completed",
+    canceled: "cancelled", stopped: "cancelled", cancelling: "cancelled",
+    error: "failed", timeout: "failed", out_of_memory: "failed", oom: "failed", "dispatch-failed": "failed",
+    pending: "queued", submitted: "queued", created: "queued", dispatching: "queued",
+    started: "running", in_progress: "running",
+  };
+  function normalizeStatus(status) {
+    var k = String(status == null ? "" : status).trim().toLowerCase().replace(/[\s]+/g, "_");
+    return STATUS_ALIASES[k] || k;
+  }
+  function statusMeta(status) {
+    var k = normalizeStatus(status);
+    // An unknown status is shown as its producer wrote it, in grey, never as a known state.
+    return STATUS_META[k] || { label: String(status == null ? "" : status).trim() || "?", bg: "#e5e7eb", fg: "#374151" };
+  }
   function statusChip(status) {
-    var colors = {
-      completed: ["#dcfce7", "#166534"], running: ["#dbeafe", "#1e40af"],
-      failed: ["#fee2e2", "#991b1b"], orphaned: ["#e5e7eb", "#374151"],
-    };
-    var c = colors[status] || ["#e5e7eb", "#374151"];
-    return '<span style="background:' + c[0] + ";color:" + c[1] +
-      ';padding:2px 8px;border-radius:10px;font-size:12px;">' + esc(status || "?") + "</span>";
+    var m = statusMeta(status);
+    return '<span style="background:' + m.bg + ";color:" + m.fg +
+      ';padding:2px 8px;border-radius:10px;font-size:12px;">' + esc(m.label) + "</span>";
   }
 
   function emitterPill(t) {
@@ -237,6 +261,30 @@
     var origLabel = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Opening…";   // the launch can start the viewer's server: say so
+    // Open the tab now, while the click allows it: the launch can take seconds (starting the
+    // viewer's server), and a window.open after that is dropped by the pop-up blocker, so the
+    // first click did nothing and only a second one opened. It is pointed at the viewer once
+    // the url is known, and closed if the launch fails.
+    var tab = null;
+    try { tab = window.open("", "_blank"); } catch (e1) { tab = null; }
+    if (tab && tab.document) {
+      try {
+        tab.document.title = "Opening " + origLabel + "…";
+        if (tab.document.body) {
+          tab.document.body.style.cssText = "font:14px -apple-system,system-ui,sans-serif;padding:28px;color:#555";
+          tab.document.body.textContent = "Opening " + origLabel + "…";
+        }
+      } catch (e1) { /* a placeholder only */ }
+    }
+    function _openResolved(u) {
+      if (tab && !tab.closed) {
+        try { tab.opener = null; } catch (e1) { /* ignore */ }
+        try { tab.location.href = new URL(u, window.location.href).href; } catch (e1) { tab.location.href = u; }
+      } else {
+        window.open(u, "_blank", "noopener");
+      }
+    }
+    function _closeTab() { if (tab && !tab.closed) { try { tab.close(); } catch (e1) { /* ignore */ } } }
     fetch(url).then(function (r) {
       return r.text().then(function (t) {
         var d = {};
@@ -248,14 +296,16 @@
       btn.disabled = false;
       btn.textContent = origLabel;
       var b = res.body || {};
-      if (res.status === 200 && b.url) window.open(b.url, "_blank", "noopener");
+      if (res.status === 200 && b.url) _openResolved(b.url);
       else {
+        _closeTab();
         var msg = "Launch failed: " + (b.error || res.status);
         if (typeof _showToast === "function") _showToast(msg, { danger: true }); else alert(msg);
       }
     }).catch(function (err) {
       btn.disabled = false;
       btn.textContent = origLabel;
+      _closeTab();
       var msg = "Launch failed: " + err;
       if (typeof _showToast === "function") _showToast(msg, { danger: true }); else alert(msg);
     });
@@ -1165,7 +1215,7 @@
   }
 
   window.SimTable = {
-    esc: esc, statusChip: statusChip, emitterPill: emitterPill, originPill: originPill,
+    esc: esc, statusChip: statusChip, statusMeta: statusMeta, normalizeStatus: normalizeStatus, emitterPill: emitterPill, originPill: originPill,
     originLabel: originLabel, fmtTime: fmtTime, location: location, study: study,
     investigation: investigation, composite: composite, sourceCell: sourceCell, toolsCell: toolsCell,
     renderRow: renderRow, renderTable: renderTable, dropEmptyColumns: dropEmptyColumns,

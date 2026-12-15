@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-lammps — Lennard-Jones molecular dynamics
+# # viva-lammps — Lennard-Jones molecular dynamics
 #
 # _Investigation `lammps` — coder reproduction notebook._
 #

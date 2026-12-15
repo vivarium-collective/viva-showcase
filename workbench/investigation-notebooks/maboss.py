@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-maboss — MaBoSS stochastic Boolean networks as a pluggable engine
+# # viva-maboss — MaBoSS stochastic Boolean networks as a pluggable engine
 #
 # _Investigation `maboss` — coder reproduction notebook._
 #

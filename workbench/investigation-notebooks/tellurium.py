@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-tellurium — SBML / RoadRunner ODE simulation
+# # viva-tellurium — SBML / RoadRunner ODE simulation
 #
 # _Investigation `tellurium` — coder reproduction notebook._
 #

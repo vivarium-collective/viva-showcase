@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-equilibrator — eQuilibrator ΔG' as a pluggable thermodynamics engine
+# # viva-equilibrator — eQuilibrator ΔG' as a pluggable thermodynamics engine
 #
 # _Investigation `equilibrator` — coder reproduction notebook._
 #

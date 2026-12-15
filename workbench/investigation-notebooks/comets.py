@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-comets — COMETS dynamic FBA
+# # viva-comets — COMETS dynamic FBA
 #
 # _Investigation `comets` — coder reproduction notebook._
 #

@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-amici — AMICI/CVODES compiled ODE integration as a pluggable engine
+# # viva-amici — AMICI/CVODES compiled ODE integration as a pluggable engine
 #
 # _Investigation `amici` — coder reproduction notebook._
 #

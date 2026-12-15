@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-readdy — particle reaction–diffusion
+# # viva-readdy — particle reaction–diffusion
 #
 # _Investigation `readdy` — coder reproduction notebook._
 #

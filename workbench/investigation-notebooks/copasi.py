@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-copasi — COPASI/basico as a pluggable ODE + steady-state engine
+# # viva-copasi — COPASI/basico as a pluggable ODE + steady-state engine
 #
 # _Investigation `copasi` — coder reproduction notebook._
 #

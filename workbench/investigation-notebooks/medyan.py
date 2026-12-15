@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Showcase: viva-medyan — MEDYAN cytoskeletal-network mechanics
+# # viva-medyan — MEDYAN cytoskeletal-network mechanics
 #
 # _Investigation `medyan` — coder reproduction notebook._
 #

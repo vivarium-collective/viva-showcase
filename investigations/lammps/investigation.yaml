@@ -1,6 +1,6 @@
 schema_version: 2
 name: lammps
-title: "Showcase: viva-lammps — Lennard-Jones molecular dynamics"
+title: "viva-lammps — Lennard-Jones molecular dynamics"
 created: '2026-10-27'
 status: planning
 question: "Does viva-lammps reproduce a basic Lennard-Jones NVE molecular-dynamics run end-to-end as a pluggable process-bigraph engine?"

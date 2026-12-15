@@ -1,6 +1,6 @@
 schema_version: 2
 name: copasi
-title: "Showcase: viva-copasi — COPASI/basico as a pluggable ODE + steady-state engine"
+title: "viva-copasi — COPASI/basico as a pluggable ODE + steady-state engine"
 created: '2026-11-27'
 status: running
 question: >-

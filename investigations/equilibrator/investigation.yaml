@@ -1,6 +1,6 @@
 schema_version: 2
 name: equilibrator
-title: "Showcase: viva-equilibrator — eQuilibrator ΔG' as a pluggable thermodynamics engine"
+title: "viva-equilibrator — eQuilibrator ΔG' as a pluggable thermodynamics engine"
 created: '2026-11-27'
 status: running
 question: >-

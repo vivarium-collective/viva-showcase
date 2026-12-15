@@ -1,6 +1,6 @@
 schema_version: 2
 name: amici
-title: "Showcase: viva-amici — AMICI/CVODES compiled ODE integration as a pluggable engine"
+title: "viva-amici — AMICI/CVODES compiled ODE integration as a pluggable engine"
 created: '2026-11-27'
 status: running
 question: >-
